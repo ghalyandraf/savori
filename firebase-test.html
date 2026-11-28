@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAVORI Firebase Test</title>
+</head>
+<body>
+  <h1>SAVORI Firebase Connection Test</h1>
+  <p id="status">Menghubungkan ke Firebase...</p>
+
+  <script type="module">
+    import { database } from "./src/firebase/config.js";
+    import { ref, onValue } from "firebase/database";
+
+    const status = document.getElementById("status");
+
+    onValue(
+      ref(database, ".info/connected"),
+      (snapshot) => {
+        const connected = snapshot.val();
+
+        if (connected) {
+          status.textContent = "BERHASIL: Firebase Realtime Database terhubung!";
+          status.style.color = "green";
+        } else {
+          status.textContent = "BELUM TERHUBUNG: Menunggu koneksi...";
+          status.style.color = "orange";
+        }
+      },
+      (error) => {
+        status.textContent = "ERROR: " + error.message;
+        status.style.color = "red";
+        console.error(error);
+      }
+    );
+  </script>
+</body>
+</html>
